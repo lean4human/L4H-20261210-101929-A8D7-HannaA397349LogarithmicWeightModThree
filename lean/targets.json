@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-101929-A8D7-HannaA397349LogarithmicWeightModThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the integer sequence OEIS A397349 defined below. Show that its remainders modulo $3$ alternate $1,2,1,2,\\ldots$ starting at $n=1$. That is, for every positive integer $n$,\n$$\na(n)\\equiv\\begin{cases}1&n\\text{ odd},\\\\2&n\\text{ even}\\end{cases}\\pmod{3}.\n$$",
+          "title": "Hanna’s modulo 3 alternation conjecture for OEIS A397349",
+          "value": "The conjecture determines the residue of every coefficient from the parity of its index in a sequence defined by a logarithmic generating function."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为下文定义的 OEIS 整数数列 A397349。证明从 $n=1$ 起，各项模 $3$ 的余数依次为 $1,2,1,2,\\ldots$。也就是说，对每个正整数 $n$，\n$$\na(n)\\equiv\\begin{cases}1&n\\text{ 为奇数},\\\\2&n\\text{ 为偶数}\\end{cases}\\pmod{3}.\n$$",
+          "title": "Hanna 的 OEIS A397349 模 3 交替猜想",
+          "value": "该猜想只用下标的奇偶性，就能确定这个由对数生成函数定义的数列中每一项模 3 的余数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A397349, COMMENTS, second conjecture, “Conjecture: a(n) = [1,2] repeating (mod 3) for n >= 1.” NAME and FORMULA (1) give the defining identity, and OFFSET starts the sequence at 1.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is credited for the original conjecture. The cited TrureTuring declaration proves the alternating residues of the integer recurrence in the Lean target. The equivalence of the recurrence with the source’s logarithmic identity is explained in the assumptions.",
+        "revision": "15ba4eb02c94ba5b7cf513c8d56a974e4cfd6ff8",
+        "sha256": "a7abaf5a85795e0712210a78f12de6f2f8d4a2fce555f1a029383ac3dc6a8ed1"
+      },
+      "state": "preparing",
+      "target_digest": "9b53a45ae451521bfd2258ee0ff0aa748bf1849f2337586483ffc7f29e776d56"
+    }
+  }
 }
