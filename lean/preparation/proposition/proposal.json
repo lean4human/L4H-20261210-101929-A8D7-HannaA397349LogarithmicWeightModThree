@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The OEIS entry defines the sequence by the formal identity over $\\mathbb{Q}$,\n$$\nL(x)=\\sum_{n\\ge 1}\\frac{a(n)}{n}x^n=\\log B(x),\n\\qquad B(x)=1+x+\\sum_{n\\ge 2}\\frac{3n}{3n^2-1}a(n)x^n.\n$$",
+      "id": "logarithmic-definition",
+      "lean_fragment": "noncomputable def hannaA397349Aux : ℕ → ℤ := fun n => Nat.strongRecOn n (fun n rec =>\n  if n ≤ 1 then 0 else\n    Finset.sum (Finset.range (n - 1)) (fun j =>\n      (if _h : j + 1 < n then\n        (if j + 1 = 1 then 1 else (3 * (j + 1 : ℤ)^2 - 1) * rec (j + 1) (by omega)) *\n        (if n - (j + 1) ≤ 1 then 1 else 3 * (n - (j + 1) : ℤ) * rec (n - (j + 1)) (by omega))\n       else 0))\n  )\n\nnoncomputable def hannaA397349Term (n : ℕ) : ℤ := if n = 1 then 1 else (3 * (n : ℤ)^2 - 1) * hannaA397349Aux n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equivalent integer recurrence used in Lean starts with $s(0)=s(1)=a(0)=0$ and $a(1)=b(0)=b(1)=1$. For $n\\ge 2$ it sets",
+      "id": "initial-values",
+      "lean_fragment": "noncomputable def hannaA397349Aux : ℕ → ℤ := fun n => Nat.strongRecOn n (fun n rec =>\n  if n ≤ 1 then 0 else\n    Finset.sum (Finset.range (n - 1)) (fun j =>\n      (if _h : j + 1 < n then\n        (if j + 1 = 1 then 1 else (3 * (j + 1 : ℤ)^2 - 1) * rec (j + 1) (by omega)) *\n        (if n - (j + 1) ≤ 1 then 1 else 3 * (n - (j + 1) : ℤ) * rec (n - (j + 1)) (by omega))\n       else 0))\n  )\n\nnoncomputable def hannaA397349Term (n : ℕ) : ℤ := if n = 1 then 1 else (3 * (n : ℤ)^2 - 1) * hannaA397349Aux n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equivalent integer recurrence used in Lean starts with $s(0)=s(1)=a(0)=0$ and $a(1)=b(0)=b(1)=1$. For $n\\ge 2$ it sets\n$$\ns(n)=\\sum_{k=1}^{n-1}a(k)b(n-k),\\qquad\na(n)=(3n^2-1)s(n),\\qquad b(n)=3ns(n).\n$$",
+      "id": "triangular-recurrence",
+      "lean_fragment": "noncomputable def hannaA397349Aux : ℕ → ℤ := fun n => Nat.strongRecOn n (fun n rec =>\n  if n ≤ 1 then 0 else\n    Finset.sum (Finset.range (n - 1)) (fun j =>\n      (if _h : j + 1 < n then\n        (if j + 1 = 1 then 1 else (3 * (j + 1 : ℤ)^2 - 1) * rec (j + 1) (by omega)) *\n        (if n - (j + 1) ≤ 1 then 1 else 3 * (n - (j + 1) : ℤ) * rec (n - (j + 1)) (by omega))\n       else 0))\n  )\n\nnoncomputable def hannaA397349Term (n : ℕ) : ℤ := if n = 1 then 1 else (3 * (n : ℤ)^2 - 1) * hannaA397349Aux n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $b(n)=[x^n]B(x)$. In $B'=BL'$ the coefficient of $x^0$ gives $a(1)=1$. For $n\\ge 2$ the coefficient of $x^{n-1}$ gives $nb(n)-a(n)=\\sum_{k=1}^{n-1}a(k)b(n-k)$. Substituting the defining weight of $b(n)$ gives the recurrence. Conversely, the recurrence yields $B'=BL'$, so $L=\\log B$ because both series vanish at $x=0$. The recurrence determines every term from smaller indices. Index $0$ is only used to define the auxiliary sequences and is outside the conjecture.",
+      "id": "coefficient-correspondence",
+      "lean_fragment": "noncomputable def hannaA397349Aux : ℕ → ℤ := fun n => Nat.strongRecOn n (fun n rec =>\n  if n ≤ 1 then 0 else\n    Finset.sum (Finset.range (n - 1)) (fun j =>\n      (if _h : j + 1 < n then\n        (if j + 1 = 1 then 1 else (3 * (j + 1 : ℤ)^2 - 1) * rec (j + 1) (by omega)) *\n        (if n - (j + 1) ≤ 1 then 1 else 3 * (n - (j + 1) : ℤ) * rec (n - (j + 1)) (by omega))\n       else 0))\n  )\n\nnoncomputable def hannaA397349Term (n : ℕ) : ℤ := if n = 1 then 1 else (3 * (n : ℤ)^2 - 1) * hannaA397349Aux n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the integer sequence OEIS A397349 defined below. Show that its remainders modulo $3$ alternate $1,2,1,2,\\ldots$ starting at $n=1$. That is, for every positive integer $n$,\n$$\na(n)\\equiv\\begin{cases}1&n\\text{ odd},\\\\2&n\\text{ even}\\end{cases}\\pmod{3}.\n$$",
+      "id": "positive-index-mod-three",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n    ∀ n : ℕ, 1 ≤ n → hannaA397349Term n % 3 = if n % 2 = 1 then 1 else 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-15ba4eb02c94ba5b7cf513c8d56a974e4cfd6ff8",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the alternating residues for the uniquely determined integer recurrence obtained by formal differentiation and coefficient comparison.",
+      "credit": "Paul D. Hanna posed the conjecture in the second COMMENTS item of OEIS A397349. The prior solution is the pinned TrureTuring theorem hanna_conjecture_a397349_mod_three.",
+      "motivation": "The conjecture predicts the residue of every coefficient in Hanna’s logarithmic generating series from the parity of its index.",
+      "statement": "Let $a(n)$ be the integer sequence OEIS A397349 defined below. Show that its remainders modulo $3$ alternate $1,2,1,2,\\ldots$ starting at $n=1$. That is, for every positive integer $n$,\n$$\na(n)\\equiv\\begin{cases}1&n\\text{ odd},\\\\2&n\\text{ even}\\end{cases}\\pmod{3}.\n$$",
+      "title": "Hanna’s modulo 3 alternation conjecture for OEIS A397349"
+    },
+    "zh": {
+      "contribution": "冻结目标用形式求导和逐项比较系数得到的唯一整数递推定义数列，并陈述它在所有正下标处模 3 的交替规律。",
+      "credit": "Paul D. Hanna 在 OEIS A397349 的 COMMENTS 栏提出第二条猜想。已有解答是固定提交中的 TrureTuring 定理 hanna_conjecture_a397349_mod_three。",
+      "motivation": "这个猜想用下标的奇偶性确定 Hanna 的对数生成级数所定义数列的每一项模 3 的余数。",
+      "statement": "设 $a(n)$ 为下文定义的 OEIS 整数数列 A397349。证明从 $n=1$ 起，各项模 $3$ 的余数依次为 $1,2,1,2,\\ldots$。也就是说，对每个正整数 $n$，\n$$\na(n)\\equiv\\begin{cases}1&n\\text{ 为奇数},\\\\2&n\\text{ 为偶数}\\end{cases}\\pmod{3}.\n$$",
+      "title": "Hanna 的 OEIS A397349 模 3 交替猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-101929-A8D7-HannaA397349LogarithmicWeightModThree",
+  "review_scope": {
+    "boundary_cases": "The positive-index claim starts at a(1)=1. The convolution begins at n=2 and the zero-index values supply initialization and B(0)=1.",
+    "correspondence": {
+      "conclusion": "The canonical integer remainder modulo 3 is 1 at odd indices and 2 at even indices, starting at n=1.",
+      "correspondence": "Comparing x^(n−1) in B′=BL′ gives the recurrence. The initialized recurrence gives the same derivative identity in reverse. The two zero constants then recover the logarithmic identity.",
+      "definitions": "The formal logarithmic identity determines the same integer sequence as hannaA397349Term through the normalized integer convolution anchored in the target.",
+      "hypotheses": "Indices range over natural numbers with 1≤n. Formal generating series are interpreted over the rationals with B(0)=1 and L(0)=0.",
+      "reviewer": "site-review-sf3hOg-3ryRS7p4jtfFRzHlJDm-Uz3bWr_8KyR4Y4FA",
+      "scope": "The target covers every positive index in COMMENTS (2). COMMENTS (1) asks separately whether the odd coefficients occur precisely at powers of two.",
+      "source_statement": "OEIS A397349 COMMENTS (2) states that [1,2] repeats modulo 3 for n≥1. NAME, OFFSET and FORMULA (1) identify the indexed sequence."
+    },
+    "dependencies": "Mathlib supplies the natural strong recursion, finite sums and integer remainder operations. The formal coefficient argument establishes the source correspondence.",
+    "domains": "The coefficient argument takes place in rational formal power series, while the Lean sequence takes integer values at natural indices.",
+    "nonvacuity": "Strong recursion determines an integer coefficient at each index because the summation factors use only smaller indices.",
+    "preparer": "site-publication-15ba4eb02c94ba5b7cf513c8d56a974e4cfd6ff8",
+    "reviewer": "site-review-sf3hOg-3ryRS7p4jtfFRzHlJDm-Uz3bWr_8KyR4Y4FA",
+    "source_sha256": "a7abaf5a85795e0712210a78f12de6f2f8d4a2fce555f1a029383ac3dc6a8ed1",
+    "target_digest": "9b53a45ae451521bfd2258ee0ff0aa748bf1849f2337586483ffc7f29e776d56"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A397349, COMMENTS, second conjecture, “Conjecture: a(n) = [1,2] repeating (mod 3) for n >= 1.” NAME and FORMULA (1) give the defining identity, and OFFSET starts the sequence at 1.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited for the original conjecture. The cited TrureTuring declaration proves the alternating residues of the integer recurrence in the Lean target. The equivalence of the recurrence with the source’s logarithmic identity is explained in the assumptions.",
+    "revision": "15ba4eb02c94ba5b7cf513c8d56a974e4cfd6ff8",
+    "sha256": "a7abaf5a85795e0712210a78f12de6f2f8d4a2fce555f1a029383ac3dc6a8ed1"
+  },
+  "source_digest": "a7abaf5a85795e0712210a78f12de6f2f8d4a2fce555f1a029383ac3dc6a8ed1",
+  "sources": {
+    "README.md": {
+      "sha256": "a7abaf5a85795e0712210a78f12de6f2f8d4a2fce555f1a029383ac3dc6a8ed1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def hannaA397349Aux : ℕ → ℤ := fun n => Nat.strongRecOn n (fun n rec =>\n  if n ≤ 1 then 0 else\n    Finset.sum (Finset.range (n - 1)) (fun j =>\n      (if _h : j + 1 < n then\n        (if j + 1 = 1 then 1 else (3 * (j + 1 : ℤ)^2 - 1) * rec (j + 1) (by omega)) *\n        (if n - (j + 1) ≤ 1 then 1 else 3 * (n - (j + 1) : ℤ) * rec (n - (j + 1)) (by omega))\n       else 0))\n  )\n\nnoncomputable def hannaA397349Term (n : ℕ) : ℤ := if n = 1 then 1 else (3 * (n : ℤ)^2 - 1) * hannaA397349Aux n\n\ndef wishpool_target_prop : Prop :=\n    ∀ n : ℕ, 1 ≤ n → hannaA397349Term n % 3 = if n % 2 = 1 then 1 else 2\n",
+    "state": "preparing",
+    "target_digest": "9b53a45ae451521bfd2258ee0ff0aa748bf1849f2337586483ffc7f29e776d56"
+  },
+  "target_id": "proposition"
+}

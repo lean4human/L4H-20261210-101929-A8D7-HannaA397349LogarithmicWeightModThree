@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source has no a(0) term. Its linear term fixes a(1)=1 and the first tail coefficient starts at degree 2 with denominator 11.",
+      "clause": "logarithmic-definition",
+      "conclusion": "The coefficient sequence in the logarithmic identity agrees with the integer sequence built by the normalized convolution in the anchored Lean definitions.",
+      "definitions": "The left series has coefficient a(n)/n in degree n. B has constant and linear coefficients 1 and coefficient 3n·a(n)/(3n²−1) in degree n ≥ 2.",
+      "dependencies": "The formal chain rule in Q[[x]] passes from the logarithmic identity to its coefficient recurrence. The zero constant fixes the integration constant in reverse.",
+      "hypotheses": "The identities are interpreted in rational formal power series. Since B has constant coefficient 1, its formal logarithm and its multiplicative inverse are defined.",
+      "nonvacuity": "The triangular recurrence with the displayed initial values constructs the coefficient sequence. Its finite sums and integer weights produce integer coefficients in every degree.",
+      "quantifiers": "The identity specifies coefficients in every degree. The left summation starts at n = 1 and the weighted summation in B starts at n = 2.",
+      "scope_and_credit": "Hanna’s OEIS A397349 NAME and FORMULA (1) give the identity. The target uses its normalized integer coefficient recurrence to express the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the term definition returns 1 independently of s(1). Within a convolution, n−k≥1, so the factor branch n−k≤1 selects b(1)=1.",
+      "clause": "initial-values",
+      "conclusion": "The initial values match the target branches and allow the convolution to start at n=2 with the product a(1)b(1)=1.",
+      "definitions": "The branch n ≤ 1 sets s(0)=s(1)=0. The visible term sets a(1)=1 and gives a(0)=0 from s(0). The coefficient sequence of B has b(0)=b(1)=1.",
+      "dependencies": "Comparing degree zero in B′=BL′ gives a(1)=1 from b(0)=b(1)=1. Lean realizes s and a using the anchored conditionals.",
+      "hypotheses": "The coefficient sequence is normalized by the constant and linear terms 1+x of B. The zero-index extensions of s and a complete the recursive definitions.",
+      "nonvacuity": "The initial values already determine the first coefficient and yield s(2)=1 and a(2)=11. Both parities occur in the positive domain.",
+      "quantifiers": "The initial values concern the fixed indices 0 and 1. The recursive formulas then apply separately at each index n ≥ 2.",
+      "scope_and_credit": "Hanna’s FORMULA (1) supplies 1+x and FORMULA (3) states a(1)=1. The zero-index extensions together with the s normalization belong to the recurrence presentation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 the first factor is a(1)=1. At k=n−1 the second factor is b(1)=1. These cases coincide in the single summand at n=2.",
+      "clause": "triangular-recurrence",
+      "conclusion": "The finite sum yields s(n). Applying the integer weights yields a(n)=(3n²−1)s(n) and b(n)=3ns(n) in degrees n≥2.",
+      "definitions": "The two factors are a(k) and b(n−k). For index at least 2 their respective multipliers of s are 3k²−1 and 3(n−k).",
+      "dependencies": "Target.lean uses Nat.strongRecOn over natural indices, Finset.sum over range (n−1), and integer arithmetic for the weights and products.",
+      "hypotheses": "The two factors refer to positive indices strictly smaller than n. This follows from 1≤k≤n−1 and justifies the strong recursion.",
+      "nonvacuity": "Every stage is a finite sum on previously determined values. The stage n=2 has one summand, and each later index is determined by strong recursion.",
+      "quantifiers": "For every n≥2 the sum includes each k from 1 through n−1 once. Lean ranges over j from 0 through n−2 and uses k=j+1.",
+      "scope_and_credit": "The recurrence expresses the coefficients determined by Hanna’s FORMULA (1). It is the sequence in the fixed TrureTuring declaration for the second COMMENTS conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero gives a(1)=b(1)=1. The reverse direction gives equal derivatives of L and log B and both constants are zero.",
+      "clause": "coefficient-correspondence",
+      "conclusion": "Removing the k=n contribution a(n)b(0) gives n·b(n)−a(n)=s(n). The weight gives this difference as a(n)/(3n²−1), so a(n)=(3n²−1)s(n) and b(n)=3ns(n).",
+      "definitions": "Write b(n) for the degree n coefficient of B. The coefficient of x^(n−1) in L′ is a(n), and in B′ it is n·b(n).",
+      "dependencies": "Multiplication by B and the formal chain rule supply B′=BL′. In characteristic zero, equal formal derivatives and equal constants give equal formal series.",
+      "hypotheses": "The coefficient comparison takes place in Q[[x]], with b(0)=1. For n≥2 the source weight is defined because 3n²−1 is nonzero.",
+      "nonvacuity": "Reconstructing B and L from the recurrence satisfies the derivative identity coefficient by coefficient. The required formal logarithm exists because B(0)=1.",
+      "quantifiers": "The constant comparison treats n=1. Comparing each degree n−1 for n≥2 accounts for all remaining coefficients of the formal derivative identity.",
+      "scope_and_credit": "The bilingual assumptions justify the equivalence with Hanna’s FORMULA (1). The anchored Lean definitions express the resulting recurrence, and the fixed theorem proves the residues of that recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes n=1, where a(1)=1, and n=2, where a(2)=11 and the remainder is 2. Index 0 is excluded by the source and target.",
+      "clause": "positive-index-mod-three",
+      "conclusion": "At odd n the integer remainder modulo 3 equals 1. At even n it equals 2. Since both lie in the canonical remainder range, the congruence formulation is equivalent.",
+      "definitions": "The coefficient is hannaA397349Term n, an integer. The parity test in the residue formula is n % 2 = 1 on natural indices.",
+      "dependencies": "The coefficient recurrence supplies the sequence and gives the mathematical correspondence to FORMULA (1). The fixed TrureTuring theorem has the same quantifier, modulus and two branches.",
+      "hypotheses": "The term is fixed by the given normalized recurrence. For the residue assertion the sole index hypothesis is 1≤n.",
+      "nonvacuity": "The constructed integer sequence has a value at every positive natural index. Indices 1 and 2 witness the two branches of the conclusion.",
+      "quantifiers": "COMMENTS (2) says n≥1. The target quantifies over all natural n with 1≤n, precisely the positive integer indices with which the source sequence begins.",
+      "scope_and_credit": "Paul D. Hanna is credited for COMMENTS (2). The cited TrureTuring theorem proves this conjecture. COMMENTS (1) is the separate odd-coefficient criterion at powers of two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6c5088f1187af9434cb84f0c4f92e4266d4d4ec34af1c17c382760d7e057d444",
+  "repository": "lean4human/L4H-20261210-101929-A8D7-HannaA397349LogarithmicWeightModThree",
+  "reviewer_operation": "site-review-sf3hOg-3ryRS7p4jtfFRzHlJDm-Uz3bWr_8KyR4Y4FA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A397349 NAME, OFFSET and FORMULA (1) fix the generating equation and its first index. The five anchored obligations cover the formal definition, the initial terms, the whole triangular recurrence, the two-way coefficient correspondence and the universal residues of COMMENTS (2). FORMULA (2)–(3) describe the same coefficients via A397348. The statement in COMMENTS (1) concerns odd coefficients at powers of two and has its own source coordinate and proposition.",
+  "source_digest": "a7abaf5a85795e0712210a78f12de6f2f8d4a2fce555f1a029383ac3dc6a8ed1",
+  "target_id": "proposition"
+}

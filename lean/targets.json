@@ -24,6 +24,30 @@
           "value": "该猜想只用下标的奇偶性，就能确定这个由对数生成函数定义的数列中每一项模 3 的余数。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive-index claim starts at a(1)=1. The convolution begins at n=2 and the zero-index values supply initialization and B(0)=1.",
+        "correspondence": {
+          "conclusion": "The canonical integer remainder modulo 3 is 1 at odd indices and 2 at even indices, starting at n=1.",
+          "correspondence": "Comparing x^(n−1) in B′=BL′ gives the recurrence. The initialized recurrence gives the same derivative identity in reverse. The two zero constants then recover the logarithmic identity.",
+          "definitions": "The formal logarithmic identity determines the same integer sequence as hannaA397349Term through the normalized integer convolution anchored in the target.",
+          "hypotheses": "Indices range over natural numbers with 1≤n. Formal generating series are interpreted over the rationals with B(0)=1 and L(0)=0.",
+          "reviewer": "site-review-sf3hOg-3ryRS7p4jtfFRzHlJDm-Uz3bWr_8KyR4Y4FA",
+          "scope": "The target covers every positive index in COMMENTS (2). COMMENTS (1) asks separately whether the odd coefficients occur precisely at powers of two.",
+          "source_statement": "OEIS A397349 COMMENTS (2) states that [1,2] repeats modulo 3 for n≥1. NAME, OFFSET and FORMULA (1) identify the indexed sequence."
+        },
+        "dependencies": "Mathlib supplies the natural strong recursion, finite sums and integer remainder operations. The formal coefficient argument establishes the source correspondence.",
+        "domains": "The coefficient argument takes place in rational formal power series, while the Lean sequence takes integer values at natural indices.",
+        "evidence": {
+          "audit_sha256": "c57d593a2d61cf810c090ca5f4d0c552de4ee3f1b67ee0650701b988ee7358e2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6c5088f1187af9434cb84f0c4f92e4266d4d4ec34af1c17c382760d7e057d444"
+        },
+        "nonvacuity": "Strong recursion determines an integer coefficient at each index because the summation factors use only smaller indices.",
+        "preparer": "site-publication-15ba4eb02c94ba5b7cf513c8d56a974e4cfd6ff8",
+        "reviewer": "site-review-sf3hOg-3ryRS7p4jtfFRzHlJDm-Uz3bWr_8KyR4Y4FA",
+        "source_sha256": "a7abaf5a85795e0712210a78f12de6f2f8d4a2fce555f1a029383ac3dc6a8ed1",
+        "target_digest": "9b53a45ae451521bfd2258ee0ff0aa748bf1849f2337586483ffc7f29e776d56"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "15ba4eb02c94ba5b7cf513c8d56a974e4cfd6ff8",
         "sha256": "a7abaf5a85795e0712210a78f12de6f2f8d4a2fce555f1a029383ac3dc6a8ed1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9b53a45ae451521bfd2258ee0ff0aa748bf1849f2337586483ffc7f29e776d56"
     }
   }
